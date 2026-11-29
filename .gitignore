@@ -13,6 +13,10 @@ quartz/cli/tui/dist/
 .turbo/
 # Local Obsidian vault
 /content
+# Local staging copy (rsync'd from iCloud for Node traversal)
+# NOT gitignored: Quartz uses globby with gitignore:true, so ignoring this would
+# cause the build to find 0 files. The directory is excluded from git via
+# .git/info/exclude instead (run: echo '/.content-staging' >> .git/info/exclude)
 
 # Quartz generated output
 /public

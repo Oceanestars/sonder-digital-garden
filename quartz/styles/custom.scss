@@ -21,6 +21,9 @@ html:not([data-season]) {
     --highlight: rgba(58, 123, 213, 0.1);
     --textHighlight: #cce3f488;
     --season-accent: #3a7bd5;
+    // Override theme variables to use season colors
+    --background-secondary: #f0f4f8;
+    --tab-container-background: #f0f4f8;
   }
 
   &[saved-theme="dark"] {
@@ -34,6 +37,9 @@ html:not([data-season]) {
     --highlight: rgba(111, 168, 220, 0.15);
     --textHighlight: #1e3a5f88;
     --season-accent: #6fa8dc;
+    // Override theme variables to use season colors
+    --background-secondary: #0d1b2a;
+    --tab-container-background: #0d1b2a;
   }
 }
 
@@ -50,6 +56,9 @@ html[data-season="spring"] {
     --highlight: rgba(90, 171, 74, 0.1);
     --textHighlight: #d4f7c888;
     --season-accent: #5aab4a;
+    // Override theme variables to use season colors
+    --background-secondary: #f7faf4;
+    --tab-container-background: #f7faf4;
   }
 
   &[saved-theme="dark"] {
@@ -63,6 +72,9 @@ html[data-season="spring"] {
     --highlight: rgba(125, 201, 110, 0.15);
     --textHighlight: #1a3d1688;
     --season-accent: #7dc96e;
+    // Override theme variables to use season colors
+    --background-secondary: #0f1f0d;
+    --tab-container-background: #0f1f0d;
   }
 }
 
@@ -79,6 +91,9 @@ html[data-season="summer"] {
     --highlight: rgba(245, 158, 11, 0.1);
     --textHighlight: #fef08a88;
     --season-accent: #f59e0b;
+    // Override theme variables to use season colors
+    --background-secondary: #fffdf0;
+    --tab-container-background: #fffdf0;
   }
 
   &[saved-theme="dark"] {
@@ -92,6 +107,9 @@ html[data-season="summer"] {
     --highlight: rgba(251, 191, 36, 0.15);
     --textHighlight: #451a0388;
     --season-accent: #fbbf24;
+    // Override theme variables to use season colors
+    --background-secondary: #1c1200;
+    --tab-container-background: #1c1200;
   }
 }
 
@@ -108,6 +126,9 @@ html[data-season="fall"] {
     --highlight: rgba(194, 65, 12, 0.1);
     --textHighlight: #fecba188;
     --season-accent: #c2410c;
+    // Override theme variables to use season colors
+    --background-secondary: #fdf6f0;
+    --tab-container-background: #fdf6f0;
   }
 
   &[saved-theme="dark"] {
@@ -121,6 +142,9 @@ html[data-season="fall"] {
     --highlight: rgba(249, 115, 22, 0.15);
     --textHighlight: #3b120088;
     --season-accent: #f97316;
+    // Override theme variables to use season colors
+    --background-secondary: #1a0a00;
+    --tab-container-background: #1a0a00;
   }
 }
 
@@ -201,15 +225,61 @@ html[data-season="fall"] {
 // GENERAL POLISH
 // =============================================================================
 
-// Smooth season transitions
-html {
+// Smooth season transitions for all color properties
+html,
+body {
   transition:
-    background-color 0.4s ease,
-    color 0.4s ease;
+    background-color 0.5s ease,
+    color 0.5s ease;
 }
 
-body {
-  transition: background-color 0.4s ease;
+// Ensure page elements also transition smoothly
+.page,
+#quartz-body,
+article,
+.sidebar,
+footer,
+.page-footer {
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease;
+}
+
+// Apply season background to main content areas
+#quartz-body {
+  background-color: var(--light);
+}
+
+.sidebar {
+  background-color: var(--light);
+}
+
+article {
+  background-color: var(--light);
+}
+
+// Override quartz-root to use season background
+#quartz-root {
+  background-color: var(--light) !important;
+}
+
+// Ensure all major containers use the same season background
+.page {
+  background-color: var(--light);
+}
+
+.center {
+  background-color: var(--light);
+}
+
+// Footer styling - ensure it uses season background
+footer {
+  background-color: var(--light) !important;
+}
+
+.page-footer {
+  background-color: var(--light) !important;
 }
 
 // Make internal links use season accent color

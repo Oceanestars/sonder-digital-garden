@@ -1,15 +1,17 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Late Night Thoughts
+  pageTitle: SonderHub
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
   analytics:
     provider: plausible
   locale: en-US
-  # Update this to your actual GitHub Pages URL after creating the repo:
-  # e.g. oceanestars.github.io/digital-garden
-  baseUrl: sonder-digital-garden.pages.dev/
+  # Local dev: localhost:8080
+  # Production: update this to your Cloudflare Pages domain before deploying,
+  # or let deploy.sh inject it via CF_PAGES_DOMAIN env var.
+  # e.g. late-night-thoughts.pages.dev  or  yourdomain.com
+  baseUrl: localhost:8080
   ignorePatterns:
     - private
     - templates
@@ -56,8 +58,8 @@ plugins:
       defaultDateType: modified
       priority:
         - frontmatter
-        - git
         - filesystem
+        - git
     order: 10
 
   - source: "@quartz-community/syntax-highlighting"

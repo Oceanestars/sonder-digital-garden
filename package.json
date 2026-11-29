@@ -19,6 +19,8 @@
     "test": "tsx --test",
     "profile": "0x -D prof ./quartz/bootstrap-cli.mjs build --concurrency=1",
     "install-plugins": "npx tsx ./quartz/plugins/loader/install-plugins.ts",
+    "add-dates": "node scripts/add-dates-to-frontmatter.ts",
+    "add-dates:dry": "node scripts/add-dates-to-frontmatter.ts --dry-run",
     "prebuild": "npm run install-plugins",
     "changeset": "changeset",
     "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
@@ -138,6 +140,7 @@
     "esbuild": "^0.28.2",
     "prettier": "^3.8.1",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.166.0"
   }
 }
